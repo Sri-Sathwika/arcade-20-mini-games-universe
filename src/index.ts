@@ -184,3 +184,13 @@ export class App extends DurableObject {
     return this.app.fetch(request);
   }
 }
+
+
+export default {
+  async fetch(request: Request, env: { APP: any }): Promise<Response> {
+    const id = env.APP.idFromName("arcade-global");
+    const app = env.APP.get(id);
+    return app.fetch(request);
+  }
+};
+
